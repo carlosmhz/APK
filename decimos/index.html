@@ -45,11 +45,11 @@ button{font:700 15px "Open Sans",sans-serif;min-height:44px;padding:0 18px;borde
 button.wa{background:#25d366;border-color:#25d366;color:#fff}
 button.main{background:var(--gold);color:var(--card)}
 .msg{font-size:15px;min-height:1.4em;color:var(--gold);margin:0}
-.okban{display:flex;gap:14px;align-items:center;background:#1f8a4c;color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 18px;font-size:16px;line-height:1.4;box-shadow:0 10px 26px -12px rgba(20,90,50,.6);animation:okin .35s ease-out}
+.okban{display:flex;gap:10px;align-items:center;background:#e6f5ea;color:#17603a;border:1px solid #b9e0c6;border-radius:12px;padding:8px 8px 8px 12px;margin:0 0 14px;font-size:15px;line-height:1.35;animation:okin .3s ease-out;scroll-margin-top:12px}
 .okban[hidden]{display:none}
-.okic{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#1f8a4c;display:grid;place-items:center;font:800 22px Jost,sans-serif}
-.okban div{flex:1}.okban strong{font-size:18px}
-#okx{flex:none;min-height:40px;width:40px;padding:0;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;border-radius:10px}
+.okic{flex:none;width:26px;height:26px;border-radius:50%;background:#1f8a4c;color:#fff;display:grid;place-items:center;font:800 15px Jost,sans-serif}
+.oktx{flex:1}
+#okx{flex:none;min-height:36px;width:36px;padding:0;border:0;background:transparent;color:#17603a;font-size:22px;border-radius:8px}
 @keyframes okin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.okban{animation:none}}
 .msg.ok{background:#e8f6ec;color:#1e6b3a;border:1px solid #bfe3cb;border-radius:10px;padding:12px 14px;font-weight:600}
@@ -58,13 +58,13 @@ button.main{background:var(--gold);color:var(--card)}
 </head>
 <body>
 <main class="band">
-  <div id="ok" class="okban" role="alert" hidden>
-    <span class="okic">✓</span>
-    <div><strong>¡Décimo generado!</strong><br>Ya puedes enviarlo por WhatsApp o descargarlo con los botones de abajo.</div>
-    <button type="button" id="okx" aria-label="Cerrar">×</button>
-  </div>
   <h1>Generador de décimos</h1>
   <p class="sub">Elige el sorteo, escribe tu número, pulsa «Generar décimo» y compártelo.</p>
+  <div id="ok" class="okban" role="status" hidden>
+    <span class="okic">✓</span>
+    <span class="oktx"><strong>Décimo generado.</strong> Envíalo por WhatsApp o descárgalo justo debajo.</span>
+    <button type="button" id="okx" aria-label="Cerrar">×</button>
+  </div>
   <div class="grid">
     <div class="ticket">
       <canvas id="out" width="1590" height="960" aria-label="Vista previa del décimo"></canvas>
@@ -88,10 +88,7 @@ button.main{background:var(--gold);color:var(--card)}
         <label>Serie<input id="serie" inputmode="numeric" value="" placeholder="Automática" maxlength="3"></label>
         <label>Fracción<input id="frac" inputmode="numeric" value="" placeholder="Automática" maxlength="2"></label>
       </div>
-      <div class="row">
-        <label>Euros que se juegan<input id="precio" inputmode="decimal" value="20" maxlength="6"></label>
-        <label>Código sorteo<input id="sorteo" value="102/26" maxlength="7"></label>
-      </div>
+      <label>Euros que se juegan<input id="precio" inputmode="decimal" value="20" maxlength="6"></label>
       <button type="button" id="gen" class="main gen">Generar décimo</button>
       <p class="msg" id="msg" role="status"></p>
     </form>
@@ -138,7 +135,7 @@ function draw(){
   const n=t.num;
   [...num].forEach((d,i)=>{txt(d,n.cs[i],n.by,`800 ${n.size*S}px Jost`,ink);txt(W[+d],n.cs[i],n.wy,`700 ${n.wsize*S}px Jost`,ink,.3)});
   {const [cx,by,s,m]=t.fechaPos,v=t.fecha,z=fit(v,q=>`700 ${q}px "Open Sans"`,s,m);txt(v,cx,by,`700 ${z*S}px "Open Sans"`,ink)}
-  {const [cx,by,s,m]=t.cod,v=$('sorteo').value,z=fit(v,q=>`500 ${q}px Jost`,s,m);txt(v,cx,by,`500 ${z*S}px Jost`,ink,.4)}
+  {const [cx,by,s,m]=t.cod,v=t.codigo,z=fit(v,q=>`500 ${q}px Jost`,s,m);txt(v,cx,by,`500 ${z*S}px Jost`,ink,.4)}
   const h=[...num].reduce((a,c)=>(a*31+ +c+7)%100003,17); // valor fijo por número
   const se=$('serie').value.replace(/\D/g,'')||String(h%170+1),fr=$('frac').value.replace(/\D/g,'')||String((h>>3)%10+1);
   $('serie').placeholder=se+' (auto)';$('frac').placeholder=fr+' (auto)';
@@ -155,8 +152,8 @@ function draw(){
 function syncView(){const mobile=matchMedia('(pointer:coarse)').matches;cv.style.display=mobile?'none':'block';$('img').style.display=mobile?'block':'none'}
 const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true})}catch(e){}};
 $('f').addEventListener('input',e=>{if(e.target.id==='num')e.target.value=e.target.value.replace(/\D/g,'').slice(0,5)});
-$('sel').addEventListener('change',()=>{cur=$('sel').value;const t=T[cur];$('sorteo').value=t.codigo;$('precio').value=t.precio;draw();$('msg').textContent=''});
-$('gen').addEventListener('click',()=>{draw();gc('generar-'+last.t.slug,'Generar décimo ('+last.t.slug+')');$('msg').className='msg';$('msg').textContent='';const ok=$('ok');ok.hidden=true;void ok.offsetWidth;ok.hidden=false;$('acc').hidden=false;window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('sel').addEventListener('change',()=>{cur=$('sel').value;const t=T[cur];$('precio').value=t.precio;draw();$('msg').textContent=''});
+$('gen').addEventListener('click',()=>{draw();gc('generar-'+last.t.slug,'Generar décimo ('+last.t.slug+')');$('msg').className='msg';$('msg').textContent='';const ok=$('ok');ok.hidden=true;void ok.offsetWidth;ok.hidden=false;$('acc').hidden=false;ok.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('f').addEventListener('submit',e=>{e.preventDefault();draw()});
 $('okx').addEventListener('click',()=>{$('ok').hidden=true});
 $('sel').addEventListener('change',()=>{$('ok').hidden=true;$('acc').hidden=true});
