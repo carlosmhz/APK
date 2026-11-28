@@ -74,7 +74,6 @@ button.main{background:var(--gold);color:var(--card)}
         <label>Euros que se juegan<input id="precio" inputmode="decimal" value="20" maxlength="6"></label>
         <label>Código sorteo<input id="sorteo" value="102/26" maxlength="7"></label>
       </div>
-      <label>Fecha<input id="fecha" value="22 de diciembre de 2026" maxlength="32"></label>
       <button type="button" id="gen" class="main gen">Generar décimo</button>
       <div class="btns">
         <button type="button" id="wa" class="wa">Enviar por WhatsApp</button>
@@ -124,7 +123,7 @@ function draw(){
   x.drawImage(imgs[cur],0,0,t.w,t.h);
   const n=t.num;
   [...num].forEach((d,i)=>{txt(d,n.cs[i],n.by,`800 ${n.size*S}px Jost`,ink);txt(W[+d],n.cs[i],n.wy,`700 ${n.wsize*S}px Jost`,ink,.3)});
-  {const [cx,by,s,m]=t.fechaPos,v=$('fecha').value,z=fit(v,q=>`700 ${q}px "Open Sans"`,s,m);txt(v,cx,by,`700 ${z*S}px "Open Sans"`,ink)}
+  {const [cx,by,s,m]=t.fechaPos,v=t.fecha,z=fit(v,q=>`700 ${q}px "Open Sans"`,s,m);txt(v,cx,by,`700 ${z*S}px "Open Sans"`,ink)}
   {const [cx,by,s,m]=t.cod,v=$('sorteo').value,z=fit(v,q=>`500 ${q}px Jost`,s,m);txt(v,cx,by,`500 ${z*S}px Jost`,ink,.4)}
   const h=[...num].reduce((a,c)=>(a*31+ +c+7)%100003,17); // valor fijo por número
   const se=$('serie').value.replace(/\D/g,'')||String(h%170+1),fr=$('frac').value.replace(/\D/g,'')||String((h>>3)%10+1);
@@ -142,7 +141,7 @@ function draw(){
 function syncView(){const mobile=matchMedia('(pointer:coarse)').matches;cv.style.display=mobile?'none':'block';$('img').style.display=mobile?'block':'none'}
 const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true})}catch(e){}};
 $('f').addEventListener('input',e=>{if(e.target.id==='num')e.target.value=e.target.value.replace(/\D/g,'').slice(0,5)});
-$('sel').addEventListener('change',()=>{cur=$('sel').value;const t=T[cur];$('fecha').value=t.fecha;$('sorteo').value=t.codigo;$('precio').value=t.precio;draw();$('msg').textContent=''});
+$('sel').addEventListener('change',()=>{cur=$('sel').value;const t=T[cur];$('sorteo').value=t.codigo;$('precio').value=t.precio;draw();$('msg').textContent=''});
 $('gen').addEventListener('click',()=>{draw();gc('generar-'+last.t.slug,'Generar décimo ('+last.t.slug+')');$('msg').className='msg';$('msg').textContent='Décimo generado.'});
 $('f').addEventListener('submit',e=>{e.preventDefault();draw()});
 let dls=null;
