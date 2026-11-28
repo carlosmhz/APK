@@ -42,7 +42,8 @@ button.gen{width:100%;min-height:58px;font-size:18px;border-radius:12px;margin-t
 button{font:700 15px "Open Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
 button.wa{background:#25d366;border-color:#25d366;color:#fff}
 button.main{background:var(--gold);color:var(--card)}
-.msg{font-size:14px;min-height:1.4em;color:var(--gold);margin:0}
+.msg{font-size:15px;min-height:1.4em;color:var(--gold);margin:0}
+.msg.ok{background:#e8f6ec;color:#1e6b3a;border:1px solid #bfe3cb;border-radius:10px;padding:12px 14px;font-weight:600}
 .err{color:#b3261e}
 </style>
 </head>
@@ -53,7 +54,6 @@ button.main{background:var(--gold);color:var(--card)}
   <div class="grid">
     <div class="ticket">
       <canvas id="out" width="1590" height="960" aria-label="Vista previa del décimo"></canvas>
-      <p class="hint">Si el botón de descarga no funciona en tu móvil, mantén pulsada la imagen para guardarla.</p>
       <img id="img" alt="Décimo generado" style="display:none;width:100%;border-radius:6px">
     </div>
     <form id="f" autocomplete="off">
@@ -142,7 +142,7 @@ function syncView(){const mobile=matchMedia('(pointer:coarse)').matches;cv.style
 const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true})}catch(e){}};
 $('f').addEventListener('input',e=>{if(e.target.id==='num')e.target.value=e.target.value.replace(/\D/g,'').slice(0,5)});
 $('sel').addEventListener('change',()=>{cur=$('sel').value;const t=T[cur];$('sorteo').value=t.codigo;$('precio').value=t.precio;draw();$('msg').textContent=''});
-$('gen').addEventListener('click',()=>{draw();gc('generar-'+last.t.slug,'Generar décimo ('+last.t.slug+')');$('msg').className='msg';$('msg').textContent='Décimo generado.'});
+$('gen').addEventListener('click',()=>{draw();gc('generar-'+last.t.slug,'Generar décimo ('+last.t.slug+')');$('msg').className='msg ok';$('msg').textContent='✓ Décimo generado. Ya puedes enviarlo por WhatsApp o descargarlo.'});
 $('f').addEventListener('submit',e=>{e.preventDefault();draw()});
 let dls=null;
 const fname=()=>`decimo-${last.num}-${last.t.slug}.png`;
